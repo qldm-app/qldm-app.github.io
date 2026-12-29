@@ -37,45 +37,89 @@
 <nav class="tabs" aria-label="Sections">
   <div class="row">
   <span class="here" aria-hidden="true"></span>
+  <a href="#download">Download</a>
   <a href="#overview">Overview</a>
   <a href="#resume">Resume</a>
   <a href="#videos">Videos</a>
   <a href="#torrents">Torrents</a>
   <a href="#design">Design</a>
   <a href="#features">Features</a>
-  <a href="#notes">Install</a>
   </div>
   <span class="progress" id="progress" aria-hidden="true"></span>
 </nav>
 
 <main>
-<section class="overview" id="overview">
-  <p class="intro">QaisLaib Download Manager splits a file into parts and downloads them at the same time. It takes over downloads from your browser, saves videos and entire playlists, and continues after every interruption.</p>
+<section class="download" id="download">
+  <h2>Download QLDM</h2>
+  <div class="platforms" role="tablist" aria-label="Operating system">
+    <button type="button" role="tab" id="t1" aria-controls="p1" aria-selected="true">
+      <svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><path d="M5 7.5 14.5 6v9.5H5zM17.5 5.6 27 4v11.5h-9.5zM5 18.5h9.5V28L5 26.5zM17.5 18.5H27V30l-9.5-1.6z"/></svg>Windows
+    </button>
+    <button type="button" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">
+      <svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><rect class="line" x="3.5" y="5.5" width="25" height="21" rx="4"/><path class="line" d="m9 12 4.5 4L9 20M16.5 20.5H22"/></svg>Linux
+    </button>
+    <button type="button" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">
+      <svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><path class="line" d="M12 12h8v8h-8zM12 12V8.5A3.5 3.5 0 1 0 8.5 12H12M20 12V8.5A3.5 3.5 0 1 1 23.5 12H20M12 20v3.5A3.5 3.5 0 1 1 8.5 20H12M20 20v3.5A3.5 3.5 0 1 0 23.5 20H20"/></svg><span>macOS<small>Coming soon</small></span>
+    </button>
+  </div>
   <div class="setup">
-    <div class="choices" role="tablist" aria-label="Packages">
-      <button type="button" role="tab" id="t1" aria-controls="p1" aria-selected="true">Windows</button>
-      <button type="button" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Linux</button>
-      <button type="button" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Source code</button>
-    </div>
     <div role="tabpanel" id="p1" aria-labelledby="t1">
-      <p class="file"><code data-name="setup.exe">QLDM-0.6.0-setup.exe</code><a class="button main compact" href="https://github.com/qldm-app/qldm/releases/download/v0.6.0/QLDM-0.6.0-setup.exe" data-package="setup.exe">Download</a></p>
-      <p>Installs for your user account. Administrator rights are not required. Updates are signed and installed only after confirmation. <a href="#notes">Windows shows a warning</a> because the file is not code-signed yet.</p>
-      <p class="file"><code data-name="portable.zip">QLDM-0.6.0-portable.zip</code><a class="button compact" href="https://github.com/qldm-app/qldm/releases/download/v0.6.0/QLDM-0.6.0-portable.zip" data-package="portable.zip">Download</a></p>
-      <p>Without installation: Extract the folder and start <code>qldm-desktop.exe</code>.</p>
+      <ul class="files">
+        <li>
+          <div><b>Installer</b><span>Recommended. Updates itself after confirmation.</span></div>
+          <span class="size" data-size="setup.exe">34 MB</span>
+          <a class="button main compact" href="https://github.com/qldm-app/qldm/releases/download/v0.6.0/QLDM-0.6.0-setup.exe" data-package="setup.exe" aria-label="Download Installer, EXE">EXE</a>
+        </li>
+        <li>
+          <div><b>Portable</b><span>Runs from any folder, without installation.</span></div>
+          <span class="size" data-size="portable.zip">43 MB</span>
+          <a class="button compact" href="https://github.com/qldm-app/qldm/releases/download/v0.6.0/QLDM-0.6.0-portable.zip" data-package="portable.zip" aria-label="Download Portable, ZIP">ZIP</a>
+        </li>
+      </ul>
+      <h3>How to install</h3>
+      <ol>
+        <li>Open the downloaded EXE file. Administrator rights are not required.</li>
+        <li>Windows shows a warning because the file is not code-signed yet. Select <i>More info</i>, then <i>Run anyway</i>.</li>
+        <li>In QLDM, open <i>Settings → Browsers</i> to add the browser extension.</li>
+      </ol>
+      <p class="caption">Portable: Extract the ZIP file and start <code>qldm-desktop.exe</code>. Windows 10 or later, 64-bit.</p>
     </div>
-    <div role="tabpanel" id="p2" aria-labelledby="t2">
-      <p class="file"><code data-name="x86_64.AppImage">QLDM-0.6.0-x86_64.AppImage</code><a class="button main compact" href="https://github.com/qldm-app/qldm/releases/download/v0.6.0/QLDM-0.6.0-x86_64.AppImage" data-package="x86_64.AppImage">Download</a></p>
-      <p>For all distributions with glibc 2.35 or later. Make the file executable and start it. It updates itself after confirmation.</p>
-      <p class="file"><code data-name="amd64.deb">qldm_0.6.0_amd64.deb</code><a class="button compact" href="https://github.com/qldm-app/qldm/releases/download/v0.6.0/qldm_0.6.0_amd64.deb" data-package="amd64.deb">Download</a></p>
-      <p>For Ubuntu, Debian and Linux Mint: <code>sudo apt install ./qldm_*_amd64.deb</code></p>
-      <p class="file"><code data-name="linux-x86_64.tar.gz">QLDM-0.6.0-linux-x86_64.tar.gz</code><a class="button compact" href="https://github.com/qldm-app/qldm/releases/download/v0.6.0/QLDM-0.6.0-linux-x86_64.tar.gz" data-package="linux-x86_64.tar.gz">Download</a></p>
-      <p>Extract the folder and start <code>qldm-desktop</code>.</p>
+    <div role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+      <ul class="files">
+        <li>
+          <div><b>AppImage</b><span>For all distributions. Updates itself after confirmation.</span></div>
+          <span class="size" data-size="x86_64.AppImage">66 MB</span>
+          <a class="button main compact" href="https://github.com/qldm-app/qldm/releases/download/v0.6.0/QLDM-0.6.0-x86_64.AppImage" data-package="x86_64.AppImage" aria-label="Download AppImage, AppImage">AppImage</a>
+        </li>
+        <li>
+          <div><b>Package</b><span>For Ubuntu, Debian and Linux Mint.</span></div>
+          <span class="size" data-size="amd64.deb">53 MB</span>
+          <a class="button compact" href="https://github.com/qldm-app/qldm/releases/download/v0.6.0/qldm_0.6.0_amd64.deb" data-package="amd64.deb" aria-label="Download Package, DEB">DEB</a>
+        </li>
+        <li>
+          <div><b>Archive</b><span>Runs from any folder, without installation.</span></div>
+          <span class="size" data-size="linux-x86_64.tar.gz">71 MB</span>
+          <a class="button compact" href="https://github.com/qldm-app/qldm/releases/download/v0.6.0/QLDM-0.6.0-linux-x86_64.tar.gz" data-package="linux-x86_64.tar.gz" aria-label="Download Archive, TAR.GZ">TAR.GZ</a>
+        </li>
+      </ul>
+      <h3>How to install</h3>
+      <dl>
+        <div><dt>AppImage</dt><dd>Make the file executable, then open it: <code>chmod +x QLDM-*.AppImage</code></dd></div>
+        <div><dt>DEB</dt><dd>Install it in a terminal: <code>sudo apt install ./qldm_*_amd64.deb</code></dd></div>
+        <div><dt>TAR.GZ</dt><dd>Extract the file and start <code>qldm-desktop</code>.</dd></div>
+      </dl>
+      <p class="caption">Then open <i>Settings → Browsers</i> in QLDM to add the browser extension. Requires a 64-bit system with glibc 2.35 or later, such as Ubuntu 22.04, Debian 12 or Fedora 36.</p>
     </div>
-    <div role="tabpanel" id="p3" aria-labelledby="t3">
-      <p class="file"><code id="source">git clone https://github.com/qldm-app/qldm</code><button class="button compact" type="button" data-copy="source">Copy</button></p>
-      <p>Requires Rust, and the Visual Studio C++ Build Tools on Windows. The steps are in the <a href="https://github.com/qldm-app/qldm#building">README</a>.</p>
+    <div role="tabpanel" id="p3" aria-labelledby="t3" hidden>
+      <h3>Coming soon</h3>
+      <p>The macOS version is not available yet. QLDM currently runs on Windows and Linux.</p>
     </div>
   </div>
+  <p class="caption more"><a href="https://github.com/qldm-app/qldm/releases/latest/download/SHA256SUMS.txt">Checksums</a> <a href="https://github.com/qldm-app/qldm/blob/main/CHANGELOG.md">What’s new</a> <a href="https://github.com/qldm-app/qldm#building">Build from source</a></p>
+</section>
+
+<section class="overview" id="overview">
+  <p class="intro">QaisLaib Download Manager splits a file into parts and downloads them at the same time. It takes over downloads from your browser, saves videos and entire playlists, and continues after every interruption.</p>
   <img class="window" src="images/dark.webp" width="1800" height="1146" alt="Main window with a speed graph, three active downloads, the queue and completed files" fetchpriority="high">
 </section>
 

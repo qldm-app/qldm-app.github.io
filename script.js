@@ -291,21 +291,18 @@ if (navigator.userAgentData) {
       to.focus();
     });
   });
-  const linux = /Linux/.test(navigator.userAgent) && !/Android/.test(navigator.userAgent);
-  show(tabs[linux ? 1 : 0]);
-  if (linux) {
-    const { href } = document.querySelector('[data-package="x86_64.AppImage"]');
-    for (const a of document.querySelectorAll("[data-system]")) {
+  const agent = navigator.userAgent;
+  const system = /Android|iPhone/.test(agent) ? 0 : /Linux/.test(agent) ? 1 : /Mac/.test(agent) ? 2 : 0;
+  show(tabs[system]);
+  const { href } = document.querySelector('[data-package="x86_64.AppImage"]');
+  for (const a of document.querySelectorAll("[data-system]")) {
+    if (system === 1) {
       Object.assign(a, { href, textContent: "Download for Linux" });
       a.dataset.package = "x86_64.AppImage";
+    } else if (system === 2) {
+      Object.assign(a, { href: "#download", textContent: "See all downloads" });
+      delete a.dataset.package;
     }
-  }
-  for (const button of document.querySelectorAll("[data-copy]")) {
-    button.addEventListener("click", async () => {
-      const text = document.getElementById(button.dataset.copy).textContent;
-      button.textContent = await navigator.clipboard.writeText(text).then(() => "Copied", () => "Not copied");
-      setTimeout(() => (button.textContent = "Copy"), 1800);
-    });
   }
 }
 
@@ -427,13 +424,13 @@ if (navigator.userAgentData) {
 
 // Links to the packages of the latest release. Without an answer, the links in the page remain.
 const downloads = [...document.querySelectorAll("[data-package]")];
-const project = downloads[0].pathname.split("/").slice(1, 3).join("/");
+const project = "qldm-app/qldm";
 fetch(`https://api.github.com/repos/${project}/releases/latest`)
   .then((r) => (r.ok ? r.json() : { assets: [] }))
   .then(({ assets }) => {
-    for (const { name, browser_download_url: address } of assets) {
+    for (const { name, size, browser_download_url: address } of assets) {
       for (const a of downloads) if (name.endsWith(a.dataset.package)) a.href = address;
-      for (const e of document.querySelectorAll("[data-name]")) if (name.endsWith(e.dataset.name)) e.textContent = name;
+      for (const e of document.querySelectorAll("[data-size]")) if (name.endsWith(e.dataset.size)) e.textContent = `${Math.round(size / 1048576)} MB`;
     }
   })
   .catch(() => {});
