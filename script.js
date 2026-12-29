@@ -291,7 +291,15 @@ if (navigator.userAgentData) {
       to.focus();
     });
   });
-  show(tabs[0]);
+  const linux = /Linux/.test(navigator.userAgent) && !/Android/.test(navigator.userAgent);
+  show(tabs[linux ? 1 : 0]);
+  if (linux) {
+    const { href } = document.querySelector('[data-package="x86_64.AppImage"]');
+    for (const a of document.querySelectorAll("[data-system]")) {
+      Object.assign(a, { href, textContent: "Download for Linux" });
+      a.dataset.package = "x86_64.AppImage";
+    }
+  }
   for (const button of document.querySelectorAll("[data-copy]")) {
     button.addEventListener("click", async () => {
       const text = document.getElementById(button.dataset.copy).textContent;
@@ -424,8 +432,8 @@ fetch(`https://api.github.com/repos/${project}/releases/latest`)
   .then((r) => (r.ok ? r.json() : { assets: [] }))
   .then(({ assets }) => {
     for (const { name, browser_download_url: address } of assets) {
-      for (const a of downloads) if (name.endsWith(`-${a.dataset.package}`)) a.href = address;
-      for (const e of document.querySelectorAll("[data-name]")) if (name.endsWith(`-${e.dataset.name}`)) e.textContent = name;
+      for (const a of downloads) if (name.endsWith(a.dataset.package)) a.href = address;
+      for (const e of document.querySelectorAll("[data-name]")) if (name.endsWith(e.dataset.name)) e.textContent = name;
     }
   })
   .catch(() => {});

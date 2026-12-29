@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>QLDM, a download manager for Windows</title>
-<meta name="description" content="QaisLaib Download Manager (QLDM) is a free, open-source download manager for Windows, written in Rust. Files, videos, playlists and torrents.">
+<title>QLDM, a download manager for Windows and Linux</title>
+<meta name="description" content="QaisLaib Download Manager (QLDM) is a free, open-source download manager for Windows and Linux, written in Rust. Files, videos, playlists and torrents.">
 <meta name="theme-color" content="#ff9a2b">
 <meta property="og:type" content="website">
 <meta property="og:title" content="QaisLaib Download Manager (QLDM)">
-<meta property="og:description" content="A free, open-source download manager for Windows, written in Rust. Files, videos, playlists and torrents.">
+<meta property="og:description" content="A free, open-source download manager for Windows and Linux, written in Rust. Files, videos, playlists and torrents.">
 <meta property="og:image" content="https://qldm-app.github.io/images/cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://qldm-app.github.io/">
@@ -25,12 +25,12 @@
   <a class="name" href="#top"><img src="icon.svg" alt="" width="36" height="36">QLDM</a>
   <div class="scene" aria-hidden="true"><div class="tile" id="tile"><img src="icon.svg" alt="" width="256" height="256"></div></div>
   <h1><span>Many</span> <span>connections.</span> <span>One file.</span></h1>
-  <p class="lead">A free, open-source download manager for Windows, written in Rust. Files, videos, playlists and torrents, in one list.</p>
+  <p class="lead">A free, open-source download manager for Windows and Linux, written in Rust. Files, videos, playlists and torrents, in one list.</p>
   <p class="buttons">
-    <a class="button main" href="https://github.com/qldm-app/qldm/releases/download/v0.5.0/QLDM-0.5.0-setup.exe" data-package="setup.exe">Download for Windows</a>
+    <a class="button main" href="https://github.com/qldm-app/qldm/releases/download/v0.6.0/QLDM-0.6.0-setup.exe" data-package="setup.exe" data-system>Download for Windows</a>
     <a class="button" href="https://github.com/qldm-app/qldm">View on GitHub</a>
   </p>
-  <p class="small">Windows 10 or later, 64-bit. MIT License.</p>
+  <p class="small">Windows 10 or later and Linux, 64-bit. MIT License.</p>
 </header>
 
 <div class="page">
@@ -53,21 +53,27 @@
   <p class="intro">QaisLaib Download Manager splits a file into parts and downloads them at the same time. It takes over downloads from your browser, saves videos and entire playlists, and continues after every interruption.</p>
   <div class="setup">
     <div class="choices" role="tablist" aria-label="Packages">
-      <button type="button" role="tab" id="t1" aria-controls="p1" aria-selected="true">Installer</button>
-      <button type="button" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Portable</button>
-      <button type="button" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Build from source</button>
+      <button type="button" role="tab" id="t1" aria-controls="p1" aria-selected="true">Windows</button>
+      <button type="button" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Linux</button>
+      <button type="button" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Source code</button>
     </div>
     <div role="tabpanel" id="p1" aria-labelledby="t1">
-      <p class="file"><code data-name="setup.exe">QLDM-0.5.0-setup.exe</code><a class="button main compact" href="https://github.com/qldm-app/qldm/releases/download/v0.5.0/QLDM-0.5.0-setup.exe" data-package="setup.exe">Download</a></p>
+      <p class="file"><code data-name="setup.exe">QLDM-0.6.0-setup.exe</code><a class="button main compact" href="https://github.com/qldm-app/qldm/releases/download/v0.6.0/QLDM-0.6.0-setup.exe" data-package="setup.exe">Download</a></p>
       <p>Installs for your user account. Administrator rights are not required. Updates are signed and installed only after confirmation. <a href="#notes">Windows shows a warning</a> because the file is not code-signed yet.</p>
+      <p class="file"><code data-name="portable.zip">QLDM-0.6.0-portable.zip</code><a class="button compact" href="https://github.com/qldm-app/qldm/releases/download/v0.6.0/QLDM-0.6.0-portable.zip" data-package="portable.zip">Download</a></p>
+      <p>Without installation: Extract the folder and start <code>qldm-desktop.exe</code>.</p>
     </div>
     <div role="tabpanel" id="p2" aria-labelledby="t2">
-      <p class="file"><code data-name="portable.zip">QLDM-0.5.0-portable.zip</code><a class="button main compact" href="https://github.com/qldm-app/qldm/releases/download/v0.5.0/QLDM-0.5.0-portable.zip" data-package="portable.zip">Download</a></p>
-      <p>Extract the folder and start <code>qldm-desktop.exe</code>.</p>
+      <p class="file"><code data-name="x86_64.AppImage">QLDM-0.6.0-x86_64.AppImage</code><a class="button main compact" href="https://github.com/qldm-app/qldm/releases/download/v0.6.0/QLDM-0.6.0-x86_64.AppImage" data-package="x86_64.AppImage">Download</a></p>
+      <p>For all distributions with glibc 2.35 or later. Make the file executable and start it. It updates itself after confirmation.</p>
+      <p class="file"><code data-name="amd64.deb">qldm_0.6.0_amd64.deb</code><a class="button compact" href="https://github.com/qldm-app/qldm/releases/download/v0.6.0/qldm_0.6.0_amd64.deb" data-package="amd64.deb">Download</a></p>
+      <p>For Ubuntu, Debian and Linux Mint: <code>sudo apt install ./qldm_*_amd64.deb</code></p>
+      <p class="file"><code data-name="linux-x86_64.tar.gz">QLDM-0.6.0-linux-x86_64.tar.gz</code><a class="button compact" href="https://github.com/qldm-app/qldm/releases/download/v0.6.0/QLDM-0.6.0-linux-x86_64.tar.gz" data-package="linux-x86_64.tar.gz">Download</a></p>
+      <p>Extract the folder and start <code>qldm-desktop</code>.</p>
     </div>
     <div role="tabpanel" id="p3" aria-labelledby="t3">
       <p class="file"><code id="source">git clone https://github.com/qldm-app/qldm</code><button class="button compact" type="button" data-copy="source">Copy</button></p>
-      <p>Requires Rust and the Visual Studio C++ Build Tools. The steps are in the <a href="https://github.com/qldm-app/qldm#building">README</a>.</p>
+      <p>Requires Rust, and the Visual Studio C++ Build Tools on Windows. The steps are in the <a href="https://github.com/qldm-app/qldm#building">README</a>.</p>
     </div>
   </div>
   <img class="window" src="images/dark.webp" width="1800" height="1146" alt="Main window with a speed graph, three active downloads, the queue and completed files" fetchpriority="high">
@@ -165,11 +171,12 @@
   <h2>Before you install</h2>
   <ul>
     <li><b>Windows 10 or later, 64-bit.</b> Tested on Windows 11.</li>
+    <li><b>Linux, 64-bit, with X11 or Wayland.</b> Ubuntu 22.04, Debian 12, Fedora 36 or later. Tested on Ubuntu 24.04. Browsers installed as a Flatpak are not supported.</li>
     <li><b>Windows SmartScreen shows a warning.</b> The files are not code-signed yet. Download them only from the GitHub releases and compare the checksum with <code>SHA256SUMS.txt</code> on the <a href="https://github.com/qldm-app/qldm/releases/latest">release page</a>.</li>
     <li><b>The browser extension is loaded manually.</b> It is not in the extension stores yet. QLDM shows the steps for each browser under <i>Settings → Browsers</i>.</li>
   </ul>
   <p class="buttons">
-    <a class="button main" href="https://github.com/qldm-app/qldm/releases/download/v0.5.0/QLDM-0.5.0-setup.exe" data-package="setup.exe">Download for Windows</a>
+    <a class="button main" href="https://github.com/qldm-app/qldm/releases/download/v0.6.0/QLDM-0.6.0-setup.exe" data-package="setup.exe" data-system>Download for Windows</a>
     <a class="button" href="https://github.com/qldm-app/qldm/blob/main/docs/GUIDE.md">Read the user guide</a>
   </p>
 </section>

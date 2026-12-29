@@ -91,6 +91,7 @@ li { padding: 14px 0; border-top: 1px solid #04162033; }
 .choices button:focus-visible { outline-offset: -5px; }
 [role=tabpanel] { padding: 20px 26px 24px; font-size: 16px; }
 .file { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin-bottom: 12px; color: #fff; }
+p + .file { margin-top: 26px; }
 .file code { overflow-wrap: anywhere; font-size: 18px; }
 
 /* Resuming */

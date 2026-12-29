@@ -1,6 +1,6 @@
 # QLDM website
 
-The website of [QaisLaib Download Manager](https://github.com/qldm-app/qldm), a free and open-source download manager for Windows.
+The website of [QaisLaib Download Manager](https://github.com/qldm-app/qldm), a free and open-source download manager for Windows and Linux.
 
 **<https://qldm-app.github.io>**
 
