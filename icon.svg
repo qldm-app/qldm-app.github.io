@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffc02e"/>
+      <stop offset=".3" stop-color="#ff951f"/>
+      <stop offset=".58" stop-color="#fb6f12"/>
+      <stop offset="1" stop-color="#dd4a00"/>
+    </linearGradient>
+    <radialGradient id="b" cx=".2" cy=".05" r=".8">
+      <stop offset="0" stop-color="#fff2a8" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#fff2a8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="c" x1="0" y1="0" x2="0" y2="1">
+      <stop offset=".55" stop-color="#fff"/>
+      <stop offset="1" stop-color="#ffe9b0"/>
+    </linearGradient>
+    <filter id="d" x="-30%" y="-20%" width="160%" height="150%">
+      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#6e2400" flood-opacity=".45"/>
+    </filter>
+  </defs>
+  <rect x="10" y="10" width="236" height="236" rx="56" fill="url(#a)"/>
+  <rect x="10" y="10" width="236" height="236" rx="56" fill="url(#b)"/>
+  <path d="M154 40 88 130H118L108 156H68L128 220 188 156H149L172 108H140Z" transform="translate(128 128) scale(1) translate(-128 -129)" fill="url(#c)" stroke="url(#c)" stroke-width="10" stroke-linejoin="round" filter="url(#d)"/>
+</svg>

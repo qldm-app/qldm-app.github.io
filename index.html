@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QLDM, a download manager for Windows</title>
+<meta name="description" content="QaisLaib Download Manager (QLDM) is a free, open-source download manager for Windows, written in Rust. Files, videos, playlists and torrents.">
+<meta name="theme-color" content="#ff9a2b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="QaisLaib Download Manager (QLDM)">
+<meta property="og:description" content="A free, open-source download manager for Windows, written in Rust. Files, videos, playlists and torrents.">
+<meta property="og:image" content="https://qldm-app.github.io/images/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://qldm-app.github.io/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<canvas class="sea" id="sea" aria-hidden="true"></canvas>
+
+<header class="panel" id="top">
+  <canvas id="streams" aria-hidden="true"></canvas>
+  <a class="name" href="#top"><img src="icon.svg" alt="" width="36" height="36">QLDM</a>
+  <div class="scene" aria-hidden="true"><div class="tile" id="tile"><img src="icon.svg" alt="" width="256" height="256"></div></div>
+  <h1><span>Many</span> <span>connections.</span> <span>One file.</span></h1>
+  <p class="lead">A free, open-source download manager for Windows, written in Rust. Files, videos, playlists and torrents, in one list.</p>
+  <p class="buttons">
+    <a class="button main" href="https://github.com/qldm-app/qldm/releases/download/v0.5.0/QLDM-0.5.0-setup.exe" data-package="setup.exe">Download for Windows</a>
+    <a class="button" href="https://github.com/qldm-app/qldm">View on GitHub</a>
+  </p>
+  <p class="small">Windows 10 or later, 64-bit. MIT License.</p>
+</header>
+
+<div class="page">
+<nav class="tabs" aria-label="Sections">
+  <div class="row">
+  <span class="here" aria-hidden="true"></span>
+  <a href="#overview">Overview</a>
+  <a href="#resume">Resume</a>
+  <a href="#videos">Videos</a>
+  <a href="#torrents">Torrents</a>
+  <a href="#design">Design</a>
+  <a href="#features">Features</a>
+  <a href="#notes">Install</a>
+  </div>
+  <span class="progress" id="progress" aria-hidden="true"></span>
+</nav>
+
+<main>
+<section class="overview" id="overview">
+  <p class="intro">QaisLaib Download Manager splits a file into parts and downloads them at the same time. It takes over downloads from your browser, saves videos and entire playlists, and continues after every interruption.</p>
+  <div class="setup">
+    <div class="choices" role="tablist" aria-label="Packages">
+      <button type="button" role="tab" id="t1" aria-controls="p1" aria-selected="true">Installer</button>
+      <button type="button" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Portable</button>
+      <button type="button" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">Build from source</button>
+    </div>
+    <div role="tabpanel" id="p1" aria-labelledby="t1">
+      <p class="file"><code data-name="setup.exe">QLDM-0.5.0-setup.exe</code><a class="button main compact" href="https://github.com/qldm-app/qldm/releases/download/v0.5.0/QLDM-0.5.0-setup.exe" data-package="setup.exe">Download</a></p>
+      <p>Installs for your user account. Administrator rights are not required. Updates are signed and installed only after confirmation. <a href="#notes">Windows shows a warning</a> because the file is not code-signed yet.</p>
+    </div>
+    <div role="tabpanel" id="p2" aria-labelledby="t2">
+      <p class="file"><code data-name="portable.zip">QLDM-0.5.0-portable.zip</code><a class="button main compact" href="https://github.com/qldm-app/qldm/releases/download/v0.5.0/QLDM-0.5.0-portable.zip" data-package="portable.zip">Download</a></p>
+      <p>Extract the folder and start <code>qldm-desktop.exe</code>.</p>
+    </div>
+    <div role="tabpanel" id="p3" aria-labelledby="t3">
+      <p class="file"><code id="source">git clone https://github.com/qldm-app/qldm</code><button class="button compact" type="button" data-copy="source">Copy</button></p>
+      <p>Requires Rust and the Visual Studio C++ Build Tools. The steps are in the <a href="https://github.com/qldm-app/qldm#building">README</a>.</p>
+    </div>
+  </div>
+  <img class="window" src="images/dark.webp" width="1800" height="1146" alt="Main window with a speed graph, three active downloads, the queue and completed files" fetchpriority="high">
+</section>
+
+<section class="resume" id="resume">
+  <h2>Interrupt it. It continues where it stopped.</h2>
+  <div class="figures">
+    <p><b id="percent">46 %</b> <span id="status" role="status">8 connections</span></p>
+    <p class="buttons">
+      <button class="button main" id="pause" type="button">Pause</button>
+      <button class="button" id="cut" type="button">Disconnect</button>
+    </p>
+  </div>
+  <canvas id="map" role="img" aria-label="Map of a file that is downloaded in several parts at the same time"></canvas>
+  <p class="caption">Simulation. Each square is a part of the file. White: downloading.</p>
+  <div class="three">
+    <p><b>Up to 16 connections, automatically.</b> QLDM adds connections as long as the speed increases. A connection that finishes its part helps with the slowest one.</p>
+    <p><b>Resumes after a crash or restart.</b> Progress is recorded on disk. When a part is resumed, its last 16 KB are downloaded again and compared.</p>
+    <p><b>Expired links can be replaced.</b> Start the download again in the browser. QLDM updates the link and keeps the data if the file is the same.</p>
+  </div>
+</section>
+
+<section class="videos light" id="videos">
+  <h2>Videos, playlists and entire seasons</h2>
+  <p class="large">A <i>Download this video</i> button appears on video players in the browser. Choose the quality, audio language and subtitles, or save only the sound.</p>
+  <div class="stack">
+    <img src="images/series.webp" width="900" height="1237" loading="lazy" alt="Playlist window with the seasons of a series, quality, subtitles and folder">
+    <img src="images/video.webp" width="900" height="997" loading="lazy" alt="Video window with qualities from 480p to 2160p and audio only">
+  </div>
+  <ul class="columns">
+    <li>Select videos of a playlist by season, range or search</li>
+    <li>Saved in a folder for each season, with numbered files</li>
+    <li>MP4, MKV, WebM, MP3, M4A and Opus</li>
+    <li>Supports the sites of yt-dlp, which is included</li>
+  </ul>
+  <p class="caption">DRM-protected videos are not supported. Download only content that you are authorized to download.</p>
+</section>
+
+<section class="torrents" id="torrents">
+  <div class="beside">
+    <div>
+      <h2>Torrents in the same list</h2>
+      <p class="large">Open magnet links and .torrent files and select the files you need. Seeders, leechers, trackers and connected peers are shown in the details.</p>
+    </div>
+    <img src="images/torrent.webp" width="900" height="1098" loading="lazy" alt="Torrent window with a list of files to select">
+  </div>
+  <div class="vpn" id="vpn">
+    <h3>Tied to your VPN</h3>
+    <p>Select the network adapter of your VPN, and torrents use nothing else. If the VPN is disconnected, they stop. A SOCKS5 proxy is supported as well.</p>
+    <div class="route" aria-hidden="true">
+      <span><img src="icon.svg" alt="" width="44" height="44">QLDM</span><i></i>
+      <span><svg viewBox="0 0 24 24" width="44" height="44"><path d="M12 2.5 4 5.6v5.9c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V5.6z"/></svg>VPN</span><i></i>
+      <span><svg viewBox="0 0 24 24" width="44" height="44"><path d="M12 12 5 6m7 6 7-6m-7 6v7"/><circle cx="12" cy="12" r="2.6"/><circle cx="5" cy="6" r="2.6"/><circle cx="19" cy="6" r="2.6"/><circle cx="12" cy="19" r="2.6"/></svg>Peers</span>
+    </div>
+    <p class="state"><span id="link" role="status">VPN connected. Torrents are running.</span> <button class="button compact" id="drop" type="button">Disconnect the VPN</button></p>
+    <p class="caption">Illustration. As with every torrent client, other peers can see your IP address unless you use a VPN or proxy.</p>
+  </div>
+</section>
+
+<section class="design" id="design">
+  <h2>Glass, in dark and light</h2>
+  <p class="large">The windows let the desktop shine through. The transparency is adjustable, and the effect can be turned off.</p>
+  <div class="compare">
+    <img src="images/light.webp" width="1800" height="1146" loading="lazy" alt="Main window in the light theme">
+    <img class="over" src="images/dark.webp" width="1800" height="1146" loading="lazy" alt="Main window in the dark theme">
+    <span class="line" aria-hidden="true"></span>
+    <span class="lens" aria-hidden="true"></span>
+    <input id="slider" type="range" min="0" max="100" value="50" aria-label="Compare the dark and the light theme">
+  </div>
+</section>
+
+<section class="features" id="features">
+  <div class="beside">
+    <div>
+      <h2>Choose the folder while it downloads</h2>
+      <p class="large">QLDM asks for the file name and folder, and the download already runs in the background. The confirmation can be turned off for a site or a file type.</p>
+    </div>
+    <img src="images/confirmation.webp" width="900" height="815" loading="lazy" alt="Confirmation window with file name, folder and the option not to ask again">
+  </div>
+  <dl>
+    <div><dt>Written in Rust</dt><dd>The download engine, the background service and the interface are native programs, without an embedded browser.</dd></div>
+    <div><dt>Browser integration</dt><dd>Takes over downloads from Edge, Brave, Firefox and Chrome, including those that require a sign-in.</dd></div>
+    <div><dt>Queue</dt><dd>Priorities, automatic retries and a limit for active downloads.</dd></div>
+    <div><dt>Speed limits</dt><dd>For all downloads or a single one, also from the tray icon.</dd></div>
+    <div><dt>Categories</dt><dd>Sorts videos, music, documents and programs into folders.</dd></div>
+    <div><dt>Verification</dt><dd>Compares files with a SHA-256 checksum.</dd></div>
+    <div><dt>Encrypted torrents</dt><dd>Connections to peers are encrypted where supported.</dd></div>
+    <div><dt>Keyboard</dt><dd><kbd>Ctrl</kbd> <kbd>V</kbd> adds a link, <kbd>Ctrl</kbd> <kbd>K</kbd> finds downloads and runs commands.</dd></div>
+    <div><dt>Command line</dt><dd><code>qldm get &lt;link&gt; --limit 2M</code></dd></div>
+  </dl>
+</section>
+
+<section class="notes light" id="notes">
+  <h2>Before you install</h2>
+  <ul>
+    <li><b>Windows 10 or later, 64-bit.</b> Tested on Windows 11.</li>
+    <li><b>Windows SmartScreen shows a warning.</b> The files are not code-signed yet. Download them only from the GitHub releases and compare the checksum with <code>SHA256SUMS.txt</code> on the <a href="https://github.com/qldm-app/qldm/releases/latest">release page</a>.</li>
+    <li><b>The browser extension is loaded manually.</b> It is not in the extension stores yet. QLDM shows the steps for each browser under <i>Settings → Browsers</i>.</li>
+  </ul>
+  <p class="buttons">
+    <a class="button main" href="https://github.com/qldm-app/qldm/releases/download/v0.5.0/QLDM-0.5.0-setup.exe" data-package="setup.exe">Download for Windows</a>
+    <a class="button" href="https://github.com/qldm-app/qldm/blob/main/docs/GUIDE.md">Read the user guide</a>
+  </p>
+</section>
+</main>
+
+<footer>
+  <span>© 2026 Muhammad Qaisar Ali. <a href="https://github.com/qldm-app/qldm/blob/main/LICENSE">MIT License</a></span>
+  <span><a href="https://github.com/qldm-app/qldm/issues">Report a problem</a> <a href="https://github.com/qldm-app/qldm/blob/main/CHANGELOG.md">Changelog</a> <a href="https://github.com/qldm-app/qldm/blob/main/THIRD-PARTY-NOTICES.md">Third-party notices</a></span>
+</footer>
+</div>
+</body>
+</html>
