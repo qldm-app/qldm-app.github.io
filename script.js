@@ -294,16 +294,6 @@ if (navigator.userAgentData) {
   const agent = navigator.userAgent;
   const system = /Android|iPhone/.test(agent) ? 0 : /Linux/.test(agent) ? 1 : /Mac/.test(agent) ? 2 : 0;
   show(tabs[system]);
-  const { href } = document.querySelector('[data-package="x86_64.AppImage"]');
-  for (const a of document.querySelectorAll("[data-system]")) {
-    if (system === 1) {
-      Object.assign(a, { href, textContent: "Download for Linux" });
-      a.dataset.package = "x86_64.AppImage";
-    } else if (system === 2) {
-      Object.assign(a, { href: "#download", textContent: "See all downloads" });
-      delete a.dataset.package;
-    }
-  }
 }
 
 // Torrents without the VPN.

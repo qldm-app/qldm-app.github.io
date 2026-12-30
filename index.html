@@ -27,7 +27,6 @@
   <h1><span>Many</span> <span>connections.</span> <span>One file.</span></h1>
   <p class="lead">A free, open-source download manager for Windows and Linux, written in Rust. Files, videos, playlists and torrents, in one list.</p>
   <p class="buttons">
-    <a class="button main" href="https://github.com/qldm-app/qldm/releases/download/v0.6.0/QLDM-0.6.0-setup.exe" data-package="setup.exe" data-system>Download for Windows</a>
     <a class="button" href="https://github.com/qldm-app/qldm">View on GitHub</a>
   </p>
   <p class="small">Windows 10 or later and Linux, 64-bit. MIT License.</p>
@@ -42,8 +41,10 @@
   <a href="#resume">Resume</a>
   <a href="#videos">Videos</a>
   <a href="#torrents">Torrents</a>
+  <a href="#control">Control</a>
   <a href="#design">Design</a>
   <a href="#features">Features</a>
+  <a href="#versus">Compare</a>
   </div>
   <span class="progress" id="progress" aria-hidden="true"></span>
 </nav>
@@ -178,6 +179,25 @@
   </div>
 </section>
 
+<section class="control light" id="control">
+  <h2>One click back to the source</h2>
+  <p class="large">QLDM remembers the page a download or video comes from. Right-click it and select <i>Open source page</i>, also after it is completed.</p>
+  <img class="window" src="images/menu.webp" width="1060" height="656" loading="lazy" alt="Context menu of a download with the commands Pause, Rename or move, Speed limit, Open source page, Copy link, Details and Remove from list">
+  <ul class="columns">
+    <li><b>Update an expired link.</b> The download resumes if the file is the same.</li>
+    <li><b>Rename or move</b> a download while it is running.</li>
+    <li><b>Limit the speed</b> of a single download.</li>
+    <li><b>Drag the queue</b> into the order you need.</li>
+  </ul>
+  <div class="beside small-first">
+    <img src="images/tray.webp" width="768" height="720" loading="lazy" alt="Window of the tray icon with the total speed, three active downloads, Pause all and the speed limit">
+    <div>
+      <h3>Everything at a glance in the tray</h3>
+      <p class="large">Click the tray icon to see the progress, pause all downloads or change the speed limit, without opening the main window.</p>
+    </div>
+  </div>
+</section>
+
 <section class="design" id="design">
   <h2>Glass, in dark and light</h2>
   <p class="large">The windows let the desktop shine through. The transparency is adjustable, and the effect can be turned off.</p>
@@ -200,15 +220,42 @@
   </div>
   <dl>
     <div><dt>Written in Rust</dt><dd>The download engine, the background service and the interface are native programs, without an embedded browser.</dd></div>
+    <div><dt>No account, ads or tracking</dt><dd>The browser extension sends no network requests. Apart from your downloads, QLDM only contacts GitHub to check for updates, which can be turned off.</dd></div>
+    <div><dt>Signed updates</dt><dd>Each update is verified with a digital signature and installed only after you confirm.</dd></div>
+    <div><dt>Protected sign-ins</dt><dd>Cookies and passwords are stored encrypted and deleted when the download is completed.</dd></div>
     <div><dt>Browser integration</dt><dd>Takes over downloads from Edge, Brave, Firefox and Chrome, including those that require a sign-in.</dd></div>
-    <div><dt>Queue</dt><dd>Priorities, automatic retries and a limit for active downloads.</dd></div>
-    <div><dt>Speed limits</dt><dd>For all downloads or a single one, also from the tray icon.</dd></div>
+    <div><dt>Detects wrong files</dt><dd>If a server sends a web page instead of the file, QLDM reports it. Files can be compared with a SHA-256 checksum.</dd></div>
+    <div><dt>Undo</dt><dd>A canceled download can be restored for ten minutes.</dd></div>
+    <div><dt>Duplicate warning</dt><dd>If the file was already downloaded, QLDM says when and opens it.</dd></div>
+    <div><dt>Quiet in full-screen mode</dt><dd>Notifications and confirmations wait until your game or film ends.</dd></div>
+    <div><dt>Queue and speed limits</dt><dd>Priorities, automatic retries, and limits for all downloads or a single one.</dd></div>
     <div><dt>Categories</dt><dd>Sorts videos, music, documents and programs into folders.</dd></div>
-    <div><dt>Verification</dt><dd>Compares files with a SHA-256 checksum.</dd></div>
-    <div><dt>Encrypted torrents</dt><dd>Connections to peers are encrypted where supported.</dd></div>
-    <div><dt>Keyboard</dt><dd><kbd>Ctrl</kbd> <kbd>V</kbd> adds a link, <kbd>Ctrl</kbd> <kbd>K</kbd> finds downloads and runs commands.</dd></div>
+    <div><dt>Search and commands</dt><dd><kbd>Ctrl</kbd> <kbd>K</kbd> finds downloads and runs commands such as <code>limit 2</code>. <kbd>Ctrl</kbd> <kbd>V</kbd> adds a link.</dd></div>
+    <div><dt>Peers in detail</dt><dd>Seeders, leechers, trackers and the speed of each connected peer. Connections are encrypted where supported.</dd></div>
     <div><dt>Command line</dt><dd><code>qldm get &lt;link&gt; --limit 2M</code></dd></div>
   </dl>
+</section>
+
+<section class="versus" id="versus">
+  <h2>QLDM and Internet Download Manager</h2>
+  <div class="table">
+  <table>
+    <thead><tr><td></td><th scope="col">QLDM</th><th scope="col">IDM</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Price</th><td class="yes">Free</td><td>30-day trial, then a license</td></tr>
+      <tr><th scope="row">Source code</th><td class="yes">Open, MIT License</td><td>Closed</td></tr>
+      <tr><th scope="row">Systems</th><td class="yes">Windows and Linux</td><td>Windows</td></tr>
+      <tr><th scope="row">Torrents and magnet links</th><td class="yes">Yes</td><td>No</td></tr>
+      <tr><th scope="row">Torrents tied to a VPN</th><td class="yes">Yes</td><td>No</td></tr>
+      <tr><th scope="row">Several connections per file</th><td class="yes">Yes</td><td>Yes</td></tr>
+      <tr><th scope="row">Resumes after a restart</th><td class="yes">Yes</td><td>Yes</td></tr>
+      <tr><th scope="row">Browser integration</th><td class="yes">Yes</td><td>Yes</td></tr>
+      <tr><th scope="row">Scheduler</th><td>Planned</td><td>Yes</td></tr>
+      <tr><th scope="row">Languages</th><td>English</td><td>More than 30</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="caption">As of December 2026, according to the <a href="https://www.internetdownloadmanager.com/features2.html">feature list</a> and the <a href="https://www.internetdownloadmanager.com/support/faq.html">FAQ</a> of IDM. Internet Download Manager is a product of Tonec.</p>
 </section>
 
 <section class="notes light" id="notes">
@@ -220,7 +267,6 @@
     <li><b>The browser extension is loaded manually.</b> It is not in the extension stores yet. QLDM shows the steps for each browser under <i>Settings → Browsers</i>.</li>
   </ul>
   <p class="buttons">
-    <a class="button main" href="https://github.com/qldm-app/qldm/releases/download/v0.6.0/QLDM-0.6.0-setup.exe" data-package="setup.exe" data-system>Download for Windows</a>
     <a class="button" href="https://github.com/qldm-app/qldm/blob/main/docs/GUIDE.md">Read the user guide</a>
   </p>
 </section>
