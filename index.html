@@ -37,6 +37,7 @@
   <div class="row">
   <span class="here" aria-hidden="true"></span>
   <a href="#download">Download</a>
+  <a href="#film">Watch</a>
   <a href="#overview">Overview</a>
   <a href="#resume">Resume</a>
   <a href="#videos">Videos</a>
@@ -117,6 +118,18 @@
     </div>
   </div>
   <p class="caption more"><a href="https://github.com/qldm-app/qldm/releases/latest/download/SHA256SUMS.txt">Checksums</a> <a href="https://github.com/qldm-app/qldm/blob/main/CHANGELOG.md">What’s new</a> <a href="https://github.com/qldm-app/qldm#building">Build from source</a></p>
+</section>
+
+<section class="film" id="film">
+  <h2>QLDM in 90 seconds</h2>
+  <div class="screen">
+    <video id="video" controls playsinline preload="none" width="1920" height="1080" poster="images/film.webp" aria-label="Video about QLDM, 1 minute 29 seconds, with sound">
+      <source src="video/qldm.mp4" type="video/mp4">
+      <track kind="captions" src="video/en.vtt" srclang="en" label="English">
+    </video>
+    <button id="play" type="button" aria-label="Play the video" hidden><svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><path d="M7 4.500v15l12.500-7.500z"/></svg></button>
+  </div>
+  <p class="caption">The video has sound and English captions. The downloads shown are sample data.</p>
 </section>
 
 <section class="overview" id="overview">

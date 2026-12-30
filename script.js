@@ -412,6 +412,22 @@ if (navigator.userAgentData) {
   slider.addEventListener("input", () => slider.parentElement.style.setProperty("--at", `${slider.value}%`));
 }
 
+// Large play button on the video.
+{
+  const video = document.getElementById("video");
+  const play = document.getElementById("play");
+  play.hidden = false;
+  video.controls = false;
+  play.addEventListener("click", () => {
+    video.play();
+    video.focus();
+  });
+  video.addEventListener("play", () => {
+    play.hidden = true;
+    video.controls = true;
+  });
+}
+
 // Links to the packages of the latest release. Without an answer, the links in the page remain.
 const downloads = [...document.querySelectorAll("[data-package]")];
 const project = "qldm-app/qldm";
