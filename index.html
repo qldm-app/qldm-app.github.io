@@ -39,9 +39,10 @@
   <a href="#download">Download</a>
   <a href="#film">Watch</a>
   <a href="#overview">Overview</a>
-  <a href="#resume">Resume</a>
   <a href="#videos">Videos</a>
   <a href="#torrents">Torrents</a>
+  <a href="#phone">Phone</a>
+  <a href="#queues">Queues</a>
   <a href="#control">Control</a>
   <a href="#design">Design</a>
   <a href="#features">Features</a>
@@ -153,11 +154,22 @@
     <p><b>Resumes after a crash or restart.</b> Progress is recorded on disk. When a part is resumed, its last 16 KB are downloaded again and compared.</p>
     <p><b>Expired links can be replaced.</b> Start the download again in the browser. QLDM updates the link and keeps the data if the file is the same.</p>
   </div>
+  <div class="pair">
+    <figure>
+      <a href="images/download.webp"><img src="images/download.webp" width="1200" height="1027" loading="lazy" alt="Window of a download with a table of its connections to two servers"></a>
+      <figcaption><b>Every connection.</b> With its server, country, progress and speed. Several servers can deliver the same file.</figcaption>
+    </figure>
+    <figure>
+      <a href="images/speed.webp"><img src="images/speed.webp" width="1200" height="1027" loading="lazy" alt="Window of a download with a graph of its speed"></a>
+      <figcaption><b>The speed as a graph.</b> A window for each download, also with its limits and history.</figcaption>
+    </figure>
+  </div>
 </section>
 
 <section class="videos light" id="videos">
   <h2>Videos, playlists and entire seasons</h2>
   <p class="large">A <i>Download this video</i> button appears on video players in the browser. Choose the quality, audio language and subtitles, or save only the sound.</p>
+  <img class="window" src="images/browser.webp" width="1600" height="952" loading="lazy" alt="Button Download this video on a video in the browser, with a choice of quality, audio, name and folder">
   <div class="stack">
     <img src="images/series.webp" width="900" height="1238" loading="lazy" alt="Playlist window with the seasons of a series, quality, subtitles and folder">
     <img src="images/video.webp" width="900" height="1187" loading="lazy" alt="Video window with qualities from 360p to 2160p, name and folder">
@@ -167,7 +179,16 @@
     <li>Saved in a folder for each season, with numbered files</li>
     <li>MP4, MKV, WebM, MP3, M4A and Opus</li>
     <li>Supports the sites of yt-dlp, which is included</li>
+    <li>HLS and DASH streams</li>
+    <li>Chapters, cover and artist are added to the files</li>
   </ul>
+  <div class="beside" id="parts">
+    <div>
+      <h3>Only the part you need</h3>
+      <p class="large">Download a video from one time to another, a single chapter, or each chapter as a file of its own. This also works for the sound of concerts, lectures and audiobooks.</p>
+    </div>
+    <img src="images/parts.webp" width="900" height="1187" loading="lazy" alt="Video window with the choice between the whole video, a selected time, each chapter as a file, and single chapters">
+  </div>
   <p class="caption">DRM-protected videos are not supported. Download only content that you are authorized to download.</p>
 </section>
 
@@ -181,7 +202,7 @@
   </div>
   <div class="vpn" id="vpn">
     <h3>Tied to your VPN</h3>
-    <p>Select the network adapter of your VPN, and torrents use nothing else. If the VPN is disconnected, they stop. A SOCKS5 proxy is supported as well.</p>
+    <p>Turn on <i>Only with VPN</i>, and torrents wait until your VPN is connected. If it is disconnected, they stop. This is optional. A SOCKS5 proxy is supported as well.</p>
     <div class="route" aria-hidden="true">
       <span><img src="icon.svg" alt="" width="44" height="44">QLDM</span><i></i>
       <span><svg viewBox="0 0 24 24" width="44" height="44"><path d="M12 2.5 4 5.6v5.9c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V5.6z"/></svg>VPN</span><i></i>
@@ -189,6 +210,53 @@
     </div>
     <p class="state"><span id="link" role="status">VPN connected. Torrents are running.</span> <button class="button compact" id="drop" type="button">Disconnect the VPN</button></p>
     <p class="caption">Illustration. As with every torrent client, other peers can see your IP address unless you use a VPN or proxy.</p>
+  </div>
+</section>
+
+<section class="phone light" id="phone">
+  <h2>Your downloads on the phone</h2>
+  <p class="large">Scan the QR code in the settings with a phone or tablet in the same network. No app is required, only its browser.</p>
+  <img class="window" src="images/phone.webp" width="1600" height="791" loading="lazy" alt="The computer shows a PIN for a phone that wants to connect, and the phone shows the downloads">
+  <ul class="columns">
+    <li><b>Add</b> links and videos from the phone.</li>
+    <li><b>Pause, resume and remove</b> downloads, and change the speed limit.</li>
+    <li><b>Play files</b> or save them to the phone.</li>
+    <li><b>Disconnect</b> each device separately, at any time.</li>
+  </ul>
+  <h3>Connected only with a PIN</h3>
+  <p class="large">The QR code contains only the address and gives no access. When a device asks to connect, the computer shows which one it is, and a PIN. The PIN works once, for five minutes, and only for this device. Unknown devices can be rejected.</p>
+</section>
+
+<section class="queues" id="queues">
+  <h2>Queues, schedule and feeds</h2>
+  <p class="large">Start downloads at night, limit the speed during the day, and let the computer shut down when everything is completed.</p>
+  <div class="pair">
+    <figure>
+      <a href="images/queues.webp"><img src="images/queues.webp" width="1400" height="891" loading="lazy" alt="Two queues with their downloads and the number of simultaneous downloads"></a>
+      <figcaption><b>Queues.</b> Each with its own number of simultaneous downloads, in the order you need.</figcaption>
+    </figure>
+    <figure>
+      <a href="images/schedule.webp"><img src="images/schedule.webp" width="1400" height="891" loading="lazy" alt="Times of the week for queues and speed limits"></a>
+      <figcaption><b>Schedule.</b> Days and times for queues and for speed limits.</figcaption>
+    </figure>
+    <figure>
+      <a href="images/feeds.webp"><img src="images/feeds.webp" width="1400" height="891" loading="lazy" alt="Page with two feeds and the episodes of a podcast"></a>
+      <figcaption><b>Feeds.</b> New items of podcasts, video channels and torrent feeds are downloaded automatically, filtered by words in the title.</figcaption>
+    </figure>
+    <figure>
+      <a href="images/statistics.webp"><img src="images/statistics.webp" width="1400" height="891" loading="lazy" alt="Downloaded amounts by day, site and file type"></a>
+      <figcaption><b>Statistics.</b> By day, site and file type. They are stored only on your computer.</figcaption>
+    </figure>
+  </div>
+  <div class="pair narrow">
+    <figure>
+      <a href="images/links.webp"><img src="images/links.webp" width="900" height="1229" loading="lazy" alt="List of the links on a web page with filters by type"></a>
+      <figcaption><b>All links of a page.</b> Filtered by type and name. Numbered links such as <code>photo[001-120].jpg</code> are expanded.</figcaption>
+    </figure>
+    <figure>
+      <a href="images/images.webp"><img src="images/images.webp" width="900" height="1115" loading="lazy" alt="List of the images on a web page"></a>
+      <figcaption><b>All images of a page.</b> In the largest size that the page offers.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -213,7 +281,7 @@
 
 <section class="design" id="design">
   <h2>Glass, in dark and light</h2>
-  <p class="large">The windows let the desktop shine through. The transparency is adjustable, and the effect can be turned off.</p>
+  <p class="large">The windows let the desktop shine through. The transparency is adjustable, and the effect can be turned off. Five themes with accent colors are included.</p>
   <div class="compare">
     <img src="images/light.webp" width="1800" height="1146" loading="lazy" alt="Main window in the light theme">
     <img class="over" src="images/dark.webp" width="1800" height="1146" loading="lazy" alt="Main window in the dark theme">
@@ -221,6 +289,21 @@
     <span class="lens" aria-hidden="true"></span>
     <input id="slider" type="range" min="0" max="100" value="50" aria-label="Compare the dark and the light theme">
   </div>
+  <div class="pair three-wide">
+    <figure>
+      <a href="images/midnight.webp"><img src="images/midnight.webp" width="1800" height="1146" loading="lazy" alt="Main window in the theme Midnight with teal as accent color"></a>
+      <figcaption><b>Midnight</b> with teal</figcaption>
+    </figure>
+    <figure>
+      <a href="images/paper.webp"><img src="images/paper.webp" width="1400" height="891" loading="lazy" alt="Main window in the theme Paper with violet as accent color"></a>
+      <figcaption><b>Paper</b> with violet</figcaption>
+    </figure>
+    <figure>
+      <a href="images/black.webp"><img src="images/black.webp" width="1400" height="891" loading="lazy" alt="Main window in the theme Black with green as accent color"></a>
+      <figcaption><b>Black</b> with green</figcaption>
+    </figure>
+  </div>
+  <p class="caption">Eight accent colors are available. The button on videos in the browser uses the same theme and color.</p>
 </section>
 
 <section class="features" id="features">
@@ -231,20 +314,44 @@
     </div>
     <img src="images/confirmation.webp" width="900" height="815" loading="lazy" alt="Confirmation window with file name, folder and the option not to ask again">
   </div>
+  <div class="pair">
+    <figure>
+      <a href="images/commands.webp"><img src="images/commands.webp" width="1400" height="891" loading="lazy" alt="Search field with the commands for the speed limit"></a>
+      <figcaption><b>Search and commands.</b> One field for links, downloads and commands.</figcaption>
+    </figure>
+    <figure>
+      <a href="images/network.webp"><img src="images/network.webp" width="1400" height="891" loading="lazy" alt="Settings for connections, retries, proxy and rules for two sites"></a>
+      <figcaption><b>Rules for sites.</b> Folder, queue, connections and speed for each site.</figcaption>
+    </figure>
+  </div>
   <dl>
     <div><dt>Written in Rust</dt><dd>The download engine, the background service and the interface are native programs, without an embedded browser.</dd></div>
-    <div><dt>No account, ads or tracking</dt><dd>The browser extension sends no network requests. Apart from your downloads, QLDM only contacts GitHub to check for updates, which can be turned off.</dd></div>
+    <div><dt>No account, ads or tracking</dt><dd>The browser extension sends no network requests. Apart from your downloads and feeds, QLDM only contacts GitHub to check for updates, which can be turned off.</dd></div>
     <div><dt>Signed updates</dt><dd>Each update is verified with a digital signature and installed only after you confirm.</dd></div>
     <div><dt>Protected sign-ins</dt><dd>Cookies and passwords are stored encrypted and deleted when the download is completed.</dd></div>
-    <div><dt>Browser integration</dt><dd>Takes over downloads from Chrome, Edge, Brave, Opera, Vivaldi, Firefox and other browsers based on them, including those that require a sign-in.</dd></div>
+    <div><dt>Browser integration</dt><dd>Takes over downloads from Chromium-based browsers (Chrome, Edge, Brave, Opera, Vivaldi and others) and Firefox, including those that require a sign-in.</dd></div>
+    <div><dt>You decide what is taken over</dt><dd>Exclude sites, set a minimum file size, or hold <kbd>Alt</kbd> while clicking to download with the browser.</dd></div>
+    <div><dt>Mirrors</dt><dd>Downloads one file from several servers at the same time.</dd></div>
+    <div><dt>FTP and ZIP</dt><dd>Downloads from FTP servers, and single files from a ZIP archive on a server.</dd></div>
+    <div><dt>Play while downloading</dt><dd>Opens videos, music and pictures before they are completed.</dd></div>
     <div><dt>Detects wrong files</dt><dd>If a server sends a web page instead of the file, QLDM reports it. Files can be compared with a SHA-256 checksum.</dd></div>
-    <div><dt>Undo</dt><dd>A canceled download can be restored for ten minutes.</dd></div>
     <div><dt>Duplicate warning</dt><dd>If the file was already downloaded, QLDM says when and opens it.</dd></div>
-    <div><dt>Quiet in full-screen mode</dt><dd>Notifications and confirmations wait until your game or film ends.</dd></div>
-    <div><dt>Queue and speed limits</dt><dd>Priorities, automatic retries, and limits for all downloads or a single one.</dd></div>
-    <div><dt>Categories</dt><dd>Sorts videos, music, documents and programs into folders.</dd></div>
-    <div><dt>Search and commands</dt><dd><kbd>Ctrl</kbd> <kbd>K</kbd> finds downloads and runs commands such as <code>limit 2</code>. <kbd>Ctrl</kbd> <kbd>V</kbd> adds a link.</dd></div>
+    <div><dt>Undo</dt><dd>A canceled download can be restored for ten minutes.</dd></div>
+    <div><dt>Automatic retries</dt><dd>After connection errors, with an increasing delay.</dd></div>
+    <div><dt>Speed limits</dt><dd>For everything, for a single download, for a site and by schedule.</dd></div>
+    <div><dt>Rules for sites</dt><dd>Folder, queue, connections, speed limit and user agent for each site.</dd></div>
+    <div><dt>Proxy</dt><dd>System settings, HTTP or SOCKS5, with a separate setting for torrents.</dd></div>
+    <div><dt>When completed</dt><dd>Opens the file, or lets the computer sleep, hibernate or shut down after a countdown.</dd></div>
     <div><dt>Peers in detail</dt><dd>Seeders, leechers, trackers and the speed of each connected peer. Connections are encrypted where supported.</dd></div>
+    <div><dt>Seeding</dt><dd>Up to a ratio that you set, with an upload limit.</dd></div>
+    <div><dt>Table or list</dt><dd>Select, sort, move and resize the columns, or use the list with a graph for each download.</dd></div>
+    <div><dt>Search and commands</dt><dd><kbd>Ctrl</kbd> <kbd>K</kbd> finds downloads and runs commands such as <code>limit 2</code>. <kbd>Ctrl</kbd> <kbd>V</kbd> adds a link.</dd></div>
+    <div><dt>Mini window</dt><dd>Stays in front of other windows, shows the speed and takes links by drag and drop.</dd></div>
+    <div><dt>Categories</dt><dd>Save videos, music, images, documents, programs and archives to their own folders.</dd></div>
+    <div><dt>Quiet in full-screen mode</dt><dd>Notifications and confirmations wait until your game or film ends.</dd></div>
+    <div><dt>Backup and import</dt><dd>Exports the settings and the list. Links can also be imported from text files and from IDM.</dd></div>
+    <div><dt>Temporary files</dt><dd>On the same drive, in a custom folder or in the destination. Leftover files can be restored or deleted.</dd></div>
+    <div><dt>14 languages</dt><dd>Arabic, Bengali, Chinese (simplified and traditional), English, French, German, Hindi, Japanese, Portuguese (Brazil), Russian, Spanish (Spain and Latin America) and Urdu.</dd></div>
     <div><dt>Command line</dt><dd><code>qldm get &lt;link&gt; --limit 2M</code></dd></div>
   </dl>
 </section>
@@ -259,12 +366,14 @@
       <tr><th scope="row">Source code</th><td class="yes">Open, MIT License</td><td>Closed</td></tr>
       <tr><th scope="row">Systems</th><td class="yes">Windows and Linux</td><td>Windows</td></tr>
       <tr><th scope="row">Torrents and magnet links</th><td class="yes">Yes</td><td>No</td></tr>
-      <tr><th scope="row">Torrents tied to a VPN</th><td class="yes">Yes</td><td>No</td></tr>
+      <tr><th scope="row">Torrents only with a VPN</th><td class="yes">Yes</td><td>No</td></tr>
       <tr><th scope="row">Several connections per file</th><td class="yes">Yes</td><td>Yes</td></tr>
       <tr><th scope="row">Resumes after a restart</th><td class="yes">Yes</td><td>Yes</td></tr>
       <tr><th scope="row">Browser integration</th><td class="yes">Yes</td><td>Yes</td></tr>
-      <tr><th scope="row">Scheduler</th><td>Planned</td><td>Yes</td></tr>
-      <tr><th scope="row">Languages</th><td>English</td><td>More than 30</td></tr>
+      <tr><th scope="row">Queues and scheduler</th><td class="yes">Yes</td><td>Yes</td></tr>
+      <tr><th scope="row">Control from a phone</th><td class="yes">Yes</td><td>No</td></tr>
+      <tr><th scope="row">RSS and Atom feeds</th><td class="yes">Yes</td><td>No</td></tr>
+      <tr><th scope="row">Languages</th><td>14, more planned</td><td>More than 30</td></tr>
     </tbody>
   </table>
   </div>
