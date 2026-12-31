@@ -195,14 +195,28 @@ figcaption b { color: #fff; font-size: 19px; }
 /* Comparison */
 .table { margin: clamp(28px, 3.4vw, 52px) 0 20px; overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-size: 18px; }
-th, table td { padding: 15px 18px; border-top: 1px solid #ffffff2e; text-align: left; vertical-align: top; }
+th, table td { padding: 11px 18px; border-top: 1px solid #ffffff2e; text-align: left; vertical-align: top; }
 thead th { border-top: 0; color: #fff; font-size: clamp(20px, 1.8vw, 28px); font-weight: 800; }
 thead td { border: 0; }
 tbody th { padding-left: 0; font-weight: 550; }
 table :is(th, td):nth-child(2) { background: #ff8a2a1f; color: #fff; font-weight: 650; }
 thead th:nth-child(2) { border-radius: 16px 16px 0 0; color: var(--orange); }
 tbody tr:last-child td:nth-child(2) { border-radius: 0 0 16px 16px; }
-.yes::before { content: "✓" / ""; margin-right: 8px; color: var(--orange); font-weight: 800; }
+.key { display: flex; gap: 22px; margin-top: 26px; font-weight: 700; }
+.key span::before { content: ""; display: inline-block; width: 14px; height: 14px; margin-right: 8px; border-radius: 4px; background: #ee781c; vertical-align: -1px; }
+.key .theirs::before { background: #4da3d1; }
+.dials, .loads { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 14px; margin: 18px 0; }
+.dials svg, .loads div { width: 100%; padding: 16px; border-radius: 22px; background: #041620a6; box-shadow: inset 0 0 0 1px #ffffff24; }
+.dials svg { max-width: 420px; justify-self: center; }
+.loads { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); font-size: 15px; }
+.loads h3 { color: #fff; font-size: 17px; }
+.loads .ours, .loads .theirs { display: flex; align-items: center; gap: 8px; margin-top: 10px; color: #fff; font-weight: 650; white-space: nowrap; }
+.loads b { width: 42px; font-size: 14px; }
+.loads i { height: 16px; border-radius: 0 4px 4px 0; background: #ee781c; }
+.loads .theirs i { background: #4da3d1; }
+@media (min-width: 700px) { .versus td:nth-child(2) { min-width: 190px; } }
+summary { cursor: pointer; }
+details p { max-width: 60em; margin-top: 8px; }
 
 /* Features */
 dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 0 clamp(28px, 4vw, 72px); margin: clamp(44px, 5vw, 80px) 0 0; }
