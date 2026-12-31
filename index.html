@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>QLDM, a download manager for Windows and Linux</title>
-<meta name="description" content="QaisLaib Download Manager (QLDM) is a free, open-source download manager for Windows and Linux, written in Rust. Files, videos, playlists and torrents.">
+<title>QLDM, a download manager for Windows, macOS and Linux</title>
+<meta name="description" content="QaisLaib Download Manager (QLDM) is a free, open-source download manager for Windows, macOS and Linux, written in Rust. Files, videos, playlists and torrents.">
 <meta name="theme-color" content="#ff9a2b">
 <meta property="og:type" content="website">
 <meta property="og:title" content="QaisLaib Download Manager (QLDM)">
-<meta property="og:description" content="A free, open-source download manager for Windows and Linux, written in Rust. Files, videos, playlists and torrents.">
+<meta property="og:description" content="A free, open-source download manager for Windows, macOS and Linux, written in Rust. Files, videos, playlists and torrents.">
 <meta property="og:image" content="https://qldm-app.github.io/images/cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://qldm-app.github.io/">
@@ -25,11 +25,11 @@
   <a class="name" href="#top"><img src="icon.svg" alt="" width="36" height="36">QLDM</a>
   <div class="scene" aria-hidden="true"><div class="tile" id="tile"><img src="icon.svg" alt="" width="256" height="256"></div></div>
   <h1><span>Many</span> <span>connections.</span> <span>One file.</span></h1>
-  <p class="lead">A free, open-source download manager for Windows and Linux, written in Rust. Files, videos, playlists and torrents, in one list.</p>
+  <p class="lead">A free, open-source download manager for Windows, macOS and Linux, written in Rust. Files, videos, playlists and torrents, in one list.</p>
   <p class="buttons">
     <a class="button" href="https://github.com/qldm-app/qldm">View on GitHub</a>
   </p>
-  <p class="small">Windows 10 or later and Linux, 64-bit. MIT License.</p>
+  <p class="small">Windows 10 or later, macOS 12 or later, and Linux. MIT License.</p>
 </header>
 
 <div class="page">
@@ -62,7 +62,7 @@
       <svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><rect class="line" x="3.5" y="5.5" width="25" height="21" rx="4"/><path class="line" d="m9 12 4.5 4L9 20M16.5 20.5H22"/></svg>Linux
     </button>
     <button type="button" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">
-      <svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><path class="line" d="M12 12h8v8h-8zM12 12V8.5A3.5 3.5 0 1 0 8.5 12H12M20 12V8.5A3.5 3.5 0 1 1 23.5 12H20M12 20v3.5A3.5 3.5 0 1 1 8.5 20H12M20 20v3.5A3.5 3.5 0 1 0 23.5 20H20"/></svg><span>macOS<small>Coming soon</small></span>
+      <svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><path class="line" d="M12 12h8v8h-8zM12 12V8.5A3.5 3.5 0 1 0 8.5 12H12M20 12V8.5A3.5 3.5 0 1 1 23.5 12H20M12 20v3.5A3.5 3.5 0 1 1 8.5 20H12M20 20v3.5A3.5 3.5 0 1 0 23.5 20H20"/></svg>macOS
     </button>
   </div>
   <div class="setup">
@@ -114,8 +114,21 @@
       <p class="caption">Then open <i>Settings → Browsers</i> in QLDM to add the browser extension. Requires a 64-bit system with glibc 2.35 or later, such as Ubuntu 22.04, Debian 12 or Fedora 36.</p>
     </div>
     <div role="tabpanel" id="p3" aria-labelledby="t3" hidden>
-      <h3>Coming soon</h3>
-      <p>The macOS version is not available yet. QLDM currently runs on Windows and Linux.</p>
+      <ul class="files">
+        <li>
+          <div><b>Disk image</b><span>For Apple silicon and Intel. Updates itself after confirmation.</span></div>
+          <span class="size" data-size=".dmg">90 MB</span>
+          <a class="button main compact" href="https://github.com/qldm-app/qldm/releases/download/v0.7.0/QLDM-0.7.0.dmg" data-package=".dmg" aria-label="Download Disk image, DMG">DMG</a>
+        </li>
+      </ul>
+      <h3>How to install</h3>
+      <ol>
+        <li>Open the downloaded DMG file and drag QLDM into the <i>Applications</i> folder.</li>
+        <li>Open QLDM. macOS blocks the first start because the application is not notarized by Apple yet. Close the message.</li>
+        <li>Open <i>System Settings → Privacy &amp; Security</i>, scroll down and select <i>Open Anyway</i> next to QLDM. This is necessary only once.</li>
+        <li>In QLDM, open <i>Settings → Browsers</i> to add the browser extension.</li>
+      </ol>
+      <p class="caption">macOS 12 or later. Tested on macOS 15 and 26.</p>
     </div>
   </div>
   <p class="caption more"><a href="https://github.com/qldm-app/qldm/releases/latest/download/SHA256SUMS.txt">Checksums</a> <a href="https://github.com/qldm-app/qldm/blob/main/CHANGELOG.md">What’s new</a> <a href="https://github.com/qldm-app/qldm#building">Build from source</a></p>
@@ -380,7 +393,7 @@
       <tr><th scope="row">Open source</th><td><span role="img" aria-label="Yes">✅</span> MIT License</td><td><span role="img" aria-label="No">❌</span></td></tr>
       <tr><th scope="row">Windows</th><td><span role="img" aria-label="Yes">✅</span></td><td><span role="img" aria-label="Yes">✅</span></td></tr>
       <tr><th scope="row">Linux</th><td><span role="img" aria-label="Yes">✅</span></td><td><span role="img" aria-label="No">❌</span></td></tr>
-      <tr><th scope="row">macOS</th><td><span aria-hidden="true">🕓</span> Coming soon</td><td><span role="img" aria-label="No">❌</span></td></tr>
+      <tr><th scope="row">macOS</th><td><span role="img" aria-label="Yes">✅</span></td><td><span role="img" aria-label="No">❌</span></td></tr>
       <tr><th scope="row">Android</th><td><span aria-hidden="true">🕓</span> On the way</td><td><span role="img" aria-label="No">❌</span></td></tr>
       <tr><th scope="row">iPhone and iPad</th><td><span aria-hidden="true">🕓</span> On the way</td><td><span role="img" aria-label="No">❌</span></td></tr>
       <tr><th scope="row">Several connections per file</th><td><span role="img" aria-label="Yes">✅</span></td><td><span role="img" aria-label="Yes">✅</span></td></tr>
@@ -422,8 +435,9 @@
   <h2>Before you install</h2>
   <ul>
     <li><b>Windows 10 or later, 64-bit.</b> Tested on Windows 11.</li>
+    <li><b>macOS 12 or later, Apple silicon or Intel.</b> Tested on macOS 15 and 26.</li>
     <li><b>Linux, 64-bit, with X11 or Wayland.</b> Ubuntu 22.04, Debian 12, Fedora 36 or later. Tested on Ubuntu 24.04. Browsers installed as a Flatpak are not supported.</li>
-    <li><b>Windows SmartScreen shows a warning.</b> The files are not code-signed yet. Download them only from the GitHub releases and compare the checksum with <code>SHA256SUMS.txt</code> on the <a href="https://github.com/qldm-app/qldm/releases/latest">release page</a>.</li>
+    <li><b>Windows and macOS show a warning.</b> The files are not code-signed or notarized yet. Download them only from the GitHub releases and compare the checksum with <code>SHA256SUMS.txt</code> on the <a href="https://github.com/qldm-app/qldm/releases/latest">release page</a>.</li>
     <li><b>The browser extension is loaded manually.</b> It is not in the extension stores yet. QLDM shows the steps for each browser under <i>Settings → Browsers</i>.</li>
   </ul>
   <p class="buttons">
