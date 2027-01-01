@@ -292,7 +292,7 @@ if (navigator.userAgentData) {
     });
   });
   const agent = navigator.userAgent;
-  const system = /Android|iPhone/.test(agent) ? 0 : /Linux/.test(agent) ? 1 : /Mac/.test(agent) ? 2 : 0;
+  const system = /Android/.test(agent) ? 3 : /iPhone/.test(agent) ? 0 : /Linux/.test(agent) ? 1 : /Mac/.test(agent) ? 2 : 0;
   show(tabs[system]);
 }
 

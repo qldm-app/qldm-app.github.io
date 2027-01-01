@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>QLDM, a download manager for Windows, macOS and Linux</title>
-<meta name="description" content="QaisLaib Download Manager (QLDM) is a free, open-source download manager for Windows, macOS and Linux, written in Rust. Files, videos, playlists and torrents.">
+<title>QLDM, a download manager for Windows, macOS, Linux and Android</title>
+<meta name="description" content="QaisLaib Download Manager (QLDM) is a free, open-source download manager for Windows, macOS, Linux and Android, written in Rust. Files, videos, playlists and torrents.">
 <meta name="theme-color" content="#ff9a2b">
 <meta property="og:type" content="website">
 <meta property="og:title" content="QaisLaib Download Manager (QLDM)">
-<meta property="og:description" content="A free, open-source download manager for Windows, macOS and Linux, written in Rust. Files, videos, playlists and torrents.">
+<meta property="og:description" content="A free, open-source download manager for Windows, macOS, Linux and Android, written in Rust. Files, videos, playlists and torrents.">
 <meta property="og:image" content="https://qldm-app.github.io/images/cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://qldm-app.github.io/">
@@ -25,11 +25,11 @@
   <a class="name" href="#top"><img src="icon.svg" alt="" width="36" height="36">QLDM</a>
   <div class="scene" aria-hidden="true"><div class="tile" id="tile"><img src="icon.svg" alt="" width="256" height="256"></div></div>
   <h1><span>Many</span> <span>connections.</span> <span>One file.</span></h1>
-  <p class="lead">A free, open-source download manager for Windows, macOS and Linux, written in Rust. Files, videos, playlists and torrents, in one list.</p>
+  <p class="lead">A free, open-source download manager for Windows, macOS, Linux and Android, written in Rust. Files, videos, playlists and torrents, in one list.</p>
   <p class="buttons">
     <a class="button" href="https://github.com/qldm-app/qldm">View on GitHub</a>
   </p>
-  <p class="small">Windows 10 or later, macOS 12 or later, and Linux. MIT License.</p>
+  <p class="small">Windows 10 or later, macOS 12 or later, Linux, and Android 8 or later. MIT License.</p>
 </header>
 
 <div class="page">
@@ -64,6 +64,9 @@
     <button type="button" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1">
       <svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><path class="line" d="M12 12h8v8h-8zM12 12V8.5A3.5 3.5 0 1 0 8.5 12H12M20 12V8.5A3.5 3.5 0 1 1 23.5 12H20M12 20v3.5A3.5 3.5 0 1 1 8.5 20H12M20 20v3.5A3.5 3.5 0 1 0 23.5 20H20"/></svg>macOS
     </button>
+    <button type="button" role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1">
+      <svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><rect class="line" x="8.5" y="3.5" width="15" height="25" rx="3.5"/><path class="line" d="M14.5 24.5h3"/></svg>Android
+    </button>
   </div>
   <div class="setup">
     <div role="tabpanel" id="p1" aria-labelledby="t1">
@@ -71,12 +74,12 @@
         <li>
           <div><b>Installer</b><span>Recommended. Updates itself after confirmation.</span></div>
           <span class="size" data-size="setup.exe">37 MB</span>
-          <a class="button main compact" href="https://github.com/qldm-app/qldm/releases/download/v0.7.1/QLDM-0.7.1-setup.exe" data-package="setup.exe" aria-label="Download Installer, EXE">EXE</a>
+          <a class="button main compact" href="https://github.com/qldm-app/qldm/releases/download/v0.8.0/QLDM-0.8.0-setup.exe" data-package="setup.exe" aria-label="Download Installer, EXE">EXE</a>
         </li>
         <li>
           <div><b>Portable</b><span>Runs from any folder, without installation.</span></div>
           <span class="size" data-size="portable.zip">47 MB</span>
-          <a class="button compact" href="https://github.com/qldm-app/qldm/releases/download/v0.7.1/QLDM-0.7.1-portable.zip" data-package="portable.zip" aria-label="Download Portable, ZIP">ZIP</a>
+          <a class="button compact" href="https://github.com/qldm-app/qldm/releases/download/v0.8.0/QLDM-0.8.0-portable.zip" data-package="portable.zip" aria-label="Download Portable, ZIP">ZIP</a>
         </li>
       </ul>
       <h3>How to install</h3>
@@ -92,17 +95,17 @@
         <li>
           <div><b>AppImage</b><span>For all distributions. Updates itself after confirmation.</span></div>
           <span class="size" data-size="x86_64.AppImage">69 MB</span>
-          <a class="button main compact" href="https://github.com/qldm-app/qldm/releases/download/v0.7.1/QLDM-0.7.1-x86_64.AppImage" data-package="x86_64.AppImage" aria-label="Download AppImage, AppImage">AppImage</a>
+          <a class="button main compact" href="https://github.com/qldm-app/qldm/releases/download/v0.8.0/QLDM-0.8.0-x86_64.AppImage" data-package="x86_64.AppImage" aria-label="Download AppImage, AppImage">AppImage</a>
         </li>
         <li>
           <div><b>Package</b><span>For Ubuntu, Debian and Linux Mint.</span></div>
           <span class="size" data-size="amd64.deb">56 MB</span>
-          <a class="button compact" href="https://github.com/qldm-app/qldm/releases/download/v0.7.1/qldm_0.7.1_amd64.deb" data-package="amd64.deb" aria-label="Download Package, DEB">DEB</a>
+          <a class="button compact" href="https://github.com/qldm-app/qldm/releases/download/v0.8.0/qldm_0.8.0_amd64.deb" data-package="amd64.deb" aria-label="Download Package, DEB">DEB</a>
         </li>
         <li>
           <div><b>Archive</b><span>Runs from any folder, without installation.</span></div>
           <span class="size" data-size="linux-x86_64.tar.gz">75 MB</span>
-          <a class="button compact" href="https://github.com/qldm-app/qldm/releases/download/v0.7.1/QLDM-0.7.1-linux-x86_64.tar.gz" data-package="linux-x86_64.tar.gz" aria-label="Download Archive, TAR.GZ">TAR.GZ</a>
+          <a class="button compact" href="https://github.com/qldm-app/qldm/releases/download/v0.8.0/QLDM-0.8.0-linux-x86_64.tar.gz" data-package="linux-x86_64.tar.gz" aria-label="Download Archive, TAR.GZ">TAR.GZ</a>
         </li>
       </ul>
       <h3>How to install</h3>
@@ -118,7 +121,7 @@
         <li>
           <div><b>Disk image</b><span>For Apple silicon and Intel. Updates itself after confirmation.</span></div>
           <span class="size" data-size=".dmg">68 MB</span>
-          <a class="button main compact" href="https://github.com/qldm-app/qldm/releases/download/v0.7.1/QLDM-0.7.1.dmg" data-package=".dmg" aria-label="Download Disk image, DMG">DMG</a>
+          <a class="button main compact" href="https://github.com/qldm-app/qldm/releases/download/v0.8.0/QLDM-0.8.0.dmg" data-package=".dmg" aria-label="Download Disk image, DMG">DMG</a>
         </li>
       </ul>
       <h3>How to install</h3>
@@ -129,6 +132,32 @@
         <li>In QLDM, open <i>Settings → Browsers</i> to add the browser extension.</li>
       </ol>
       <p class="caption">macOS 12 or later. Tested on macOS 15 and 26.</p>
+    </div>
+    <div role="tabpanel" id="p4" aria-labelledby="t4" hidden>
+      <ul class="files">
+        <li>
+          <div><b>Phones and tablets</b><span>For most devices.</span></div>
+          <span class="size" data-size="android-arm64-v8a.apk">26 MB</span>
+          <a class="button main compact" href="https://github.com/qldm-app/qldm/releases/download/v0.8.0/QLDM-0.8.0-android-arm64-v8a.apk" data-package="android-arm64-v8a.apk" aria-label="Download Phones and tablets, APK">APK</a>
+        </li>
+        <li>
+          <div><b>Older devices</b><span>For 32-bit systems. Without the sites of yt-dlp.</span></div>
+          <span class="size" data-size="android-armeabi-v7a.apk">8 MB</span>
+          <a class="button compact" href="https://github.com/qldm-app/qldm/releases/download/v0.8.0/QLDM-0.8.0-android-armeabi-v7a.apk" data-package="android-armeabi-v7a.apk" aria-label="Download Older devices, APK">APK</a>
+        </li>
+        <li>
+          <div><b>PC</b><span>For emulators and devices with an Intel or AMD processor.</span></div>
+          <span class="size" data-size="android-x86_64.apk">27 MB</span>
+          <a class="button compact" href="https://github.com/qldm-app/qldm/releases/download/v0.8.0/QLDM-0.8.0-android-x86_64.apk" data-package="android-x86_64.apk" aria-label="Download PC, APK">APK</a>
+        </li>
+      </ul>
+      <h3>How to install</h3>
+      <ol>
+        <li>Open this page on the phone and download the APK file.</li>
+        <li>Open the file. Android asks whether the browser may install apps. Allow it for this installation.</li>
+        <li>To download from another app, use <i>Share</i> there and select QLDM.</li>
+      </ol>
+      <p class="caption">Android 8 or later. Tested on Android 10, 12 and 16. QLDM says when a new version is available.</p>
     </div>
   </div>
   <p class="caption more"><a href="https://github.com/qldm-app/qldm/releases/latest/download/SHA256SUMS.txt">Checksums</a> <a href="https://github.com/qldm-app/qldm/blob/main/CHANGELOG.md">What’s new</a> <a href="https://github.com/qldm-app/qldm#building">Build from source</a></p>
@@ -144,6 +173,25 @@
     <button id="play" type="button" aria-label="Play the video" hidden><svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><path d="M7 4.500v15l12.500-7.500z"/></svg></button>
   </div>
   <p class="caption">The video has sound and English captions. The downloads shown are sample data.</p>
+</section>
+
+<section class="browsers" id="browsers">
+  <h2>Works with your browser</h2>
+  <p>The extension sends downloads and videos to QLDM. It works with Chrome, Edge, Brave, Opera, Vivaldi, Chromium, Firefox, LibreWolf, Waterfox and Zen on Windows, macOS and Linux.</p>
+  <ul>
+    <li><img src="images/browsers/chrome.svg" width="128" height="136" loading="lazy" alt="Chrome"></li>
+    <li><img src="images/browsers/edge.svg" width="128" height="136" loading="lazy" alt="Edge"></li>
+    <li><img src="images/browsers/brave.svg" width="128" height="136" loading="lazy" alt="Brave"></li>
+    <li><img src="images/browsers/opera.svg" width="128" height="136" loading="lazy" alt="Opera"></li>
+    <li><img src="images/browsers/vivaldi.svg" width="128" height="136" loading="lazy" alt="Vivaldi"></li>
+    <li><img src="images/browsers/firefox.svg" width="128" height="136" loading="lazy" alt="Firefox"></li>
+    <li><img src="images/browsers/librewolf.svg" width="128" height="136" loading="lazy" alt="LibreWolf"></li>
+    <li><img src="images/browsers/zen.svg" width="128" height="136" loading="lazy" alt="Zen"></li>
+    <li><img src="images/browsers/safari.svg" width="128" height="136" loading="lazy" alt="Safari: partial support"></li>
+    <li><img src="images/browsers/android.svg" width="128" height="136" loading="lazy" alt="Android: any browser"></li>
+  </ul>
+  <p class="notice"><b>The extension is on its way to the browser stores.</b> Once the stores have reviewed it, you can install it there with one click. Until then, QLDM shows the steps for your browser under <i>Settings → Browsers</i>.</p>
+  <p class="small">Safari is partially supported, without the extension: copy the link and paste it into QLDM. On Android, use <i>Share</i> in any browser and select QLDM. Names and logos are trademarks of their owners. Android robot by Google, CC BY 3.0.</p>
 </section>
 
 <section class="overview" id="overview">
@@ -228,7 +276,7 @@
 
 <section class="phone light" id="phone">
   <h2>Your downloads on the phone</h2>
-  <p class="large">Scan the QR code in the settings with a phone or tablet in the same network. No app is required, only its browser.</p>
+  <p class="large">Scan the QR code in the settings with a phone or tablet in the same network. An iPhone, iPad or computer only needs its browser. On Android, the app opens.</p>
   <img class="window" src="images/phone.webp" width="1600" height="791" loading="lazy" alt="The computer shows a PIN for a phone that wants to connect, and the phone shows the downloads">
   <ul class="columns">
     <li><b>Add</b> links and videos from the phone.</li>
@@ -238,6 +286,18 @@
   </ul>
   <h3>Connected only with a PIN</h3>
   <p class="large">The QR code contains only the address and gives no access. When a device asks to connect, the computer shows which one it is, and a PIN. The PIN works once, for five minutes, and only for this device. Unknown devices can be rejected.</p>
+</section>
+
+<section class="phone" id="android">
+  <h2>The app for Android</h2>
+  <p class="large">The same download engine as on the desktop. The app works without a computer, and it can control the QLDM on yours.</p>
+  <img class="window" src="images/android.webp" width="1600" height="1156" loading="lazy" alt="The app in the dark theme: the list of downloads, the options for a video, and the downloads of a computer">
+  <ul class="columns">
+    <li><b>Files, videos, playlists and torrents,</b> with several connections, pause and resume.</li>
+    <li><b>Share to download:</b> send a link from the browser or another app to QLDM.</li>
+    <li><b>Queues, schedule, feeds and rules for sites,</b> as on the desktop. Downloads can wait for Wi-Fi.</li>
+    <li><b>Controls your computer:</b> scan its QR code, enter the PIN, and add or pause downloads from the phone.</li>
+  </ul>
 </section>
 
 <section class="queues" id="queues">
@@ -342,7 +402,7 @@
     <div><dt>No account, ads or tracking</dt><dd>The browser extension sends no network requests. Apart from your downloads and feeds, QLDM only contacts GitHub to check for updates, which can be turned off.</dd></div>
     <div><dt>Signed updates</dt><dd>Each update is verified with a digital signature and installed only after you confirm.</dd></div>
     <div><dt>Protected sign-ins</dt><dd>Cookies and passwords are stored encrypted and deleted when the download is completed.</dd></div>
-    <div><dt>Browser integration</dt><dd>Takes over downloads from Chromium-based browsers (Chrome, Edge, Brave, Opera, Vivaldi and others) and Firefox, including those that require a sign-in.</dd></div>
+    <div><dt>Browser integration</dt><dd>Takes over downloads from Chrome, Edge, Brave, Opera, Vivaldi, Chromium, Firefox, LibreWolf, Waterfox and Zen, including those that require a sign-in.</dd></div>
     <div><dt>You decide what is taken over</dt><dd>Exclude sites, set a minimum file size, or hold <kbd>Alt</kbd> while clicking to download with the browser.</dd></div>
     <div><dt>Mirrors</dt><dd>Downloads one file from several servers at the same time.</dd></div>
     <div><dt>FTP and ZIP</dt><dd>Downloads from FTP servers, and single files from a ZIP archive on a server.</dd></div>
@@ -394,7 +454,7 @@
       <tr><th scope="row">Windows</th><td><span role="img" aria-label="Yes">✅</span></td><td><span role="img" aria-label="Yes">✅</span></td></tr>
       <tr><th scope="row">Linux</th><td><span role="img" aria-label="Yes">✅</span></td><td><span role="img" aria-label="No">❌</span></td></tr>
       <tr><th scope="row">macOS</th><td><span role="img" aria-label="Yes">✅</span></td><td><span role="img" aria-label="No">❌</span></td></tr>
-      <tr><th scope="row">Android</th><td><span aria-hidden="true">🕓</span> On the way</td><td><span role="img" aria-label="No">❌</span></td></tr>
+      <tr><th scope="row">Android</th><td><span role="img" aria-label="Yes">✅</span></td><td><span role="img" aria-label="No">❌</span></td></tr>
       <tr><th scope="row">iPhone and iPad</th><td><span aria-hidden="true">🕓</span> On the way</td><td><span role="img" aria-label="No">❌</span></td></tr>
       <tr><th scope="row">Several connections per file</th><td><span role="img" aria-label="Yes">✅</span></td><td><span role="img" aria-label="Yes">✅</span></td></tr>
       <tr><th scope="row">Resumes after a restart or crash</th><td><span role="img" aria-label="Yes">✅</span></td><td><span role="img" aria-label="Yes">✅</span></td></tr>
@@ -437,8 +497,9 @@
     <li><b>Windows 10 or later, 64-bit.</b> Tested on Windows 11.</li>
     <li><b>macOS 12 or later, Apple silicon or Intel.</b> Tested on macOS 15 and 26.</li>
     <li><b>Linux, 64-bit, with X11 or Wayland.</b> Ubuntu 22.04, Debian 12, Fedora 36 or later. Tested on Ubuntu 24.04. Browsers installed as a Flatpak are not supported.</li>
+    <li><b>Android 8 or later.</b> Tested on Android 10, 12 and 16. Some manufacturers show a warning for apps from outside their store.</li>
     <li><b>Windows and macOS show a warning.</b> The files are not code-signed or notarized yet. Download them only from the GitHub releases and compare the checksum with <code>SHA256SUMS.txt</code> on the <a href="https://github.com/qldm-app/qldm/releases/latest">release page</a>.</li>
-    <li><b>The browser extension is loaded manually.</b> It is not in the extension stores yet. QLDM shows the steps for each browser under <i>Settings → Browsers</i>.</li>
+    <li><b>The browser extension is loaded manually.</b> It is on its way to the browser stores. Until they have reviewed it, QLDM shows the steps for each browser under <i>Settings → Browsers</i>.</li>
   </ul>
   <p class="buttons">
     <a class="button" href="https://github.com/qldm-app/qldm/blob/main/docs/GUIDE.md">Read the user guide</a>
