@@ -223,6 +223,8 @@ tbody tr:last-child td:nth-child(2) { border-radius: 0 0 16px 16px; }
 .loads i { height: 16px; border-radius: 0 4px 4px 0; background: #ee781c; }
 .loads .theirs i { background: #4da3d1; }
 @media (min-width: 700px) { .versus td:nth-child(2) { min-width: 190px; } }
+.versus thead th { white-space: nowrap; }
+.versus thead img { display: inline-block; width: 28px; height: 28px; margin-right: 4px; vertical-align: -5px; }
 summary { cursor: pointer; }
 details p { max-width: 60em; margin-top: 8px; }
 
